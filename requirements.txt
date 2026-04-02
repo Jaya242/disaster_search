@@ -1,0 +1,19 @@
+# Disaster-Aware Search Engine Dependencies
+
+# Async HTTP client for RSS crawling
+aiohttp>=3.9.0
+
+# RSS/Atom feed parsing
+feedparser>=6.0.0
+
+# API framework
+fastapi>=0.109.0
+
+# ASGI server
+uvicorn>=0.27.0
+
+# YAML config parsing
+pyyaml>=6.0.0
+
+# Type validation for API
+pydantic>=2.5.0

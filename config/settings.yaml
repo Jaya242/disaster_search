@@ -1,0 +1,119 @@
+# Disaster-Aware Search Engine Configuration
+
+# RSS Feed Sources (fixed + configurable)
+sources:
+  - name: "FEMA"
+    url: "https://www.fema.gov/feeds/disasters/rss.xml"
+    domain: "fema.gov"
+    category: "disaster"
+
+  - name: "Reuters World"
+    url: "https://feeds.reuters.com/Reuters/worldNews"
+    domain: "reuters.com"
+    category: "general"
+
+  - name: "BBC News"
+    url: "https://feeds.bbci.co.uk/news/rss.xml"
+    domain: "bbc.com"
+    category: "general"
+
+  - name: "CDC Emergency"
+    url: "https://tools.cdc.gov/podcasts/feed.asp?feedid=183"
+    domain: "cdc.gov"
+    category: "health"
+
+# Domain-specific trust scores
+# Format: domain -> category -> score
+trust_scores:
+  "fema.gov":
+    disaster: 1.0
+    health: 0.6
+    general: 0.7
+  "cdc.gov":
+    disaster: 0.6
+    health: 1.0
+    general: 0.7
+  "reuters.com":
+    disaster: 0.85
+    health: 0.85
+    general: 0.9
+  "bbc.com":
+    disaster: 0.8
+    health: 0.8
+    general: 0.85
+  "_default":
+    disaster: 0.3
+    health: 0.3
+    general: 0.3
+
+# Emergency mode settings
+emergency:
+  # Keywords that trigger emergency detection
+  keywords:
+    - "earthquake"
+    - "hurricane"
+    - "tornado"
+    - "flood"
+    - "wildfire"
+    - "tsunami"
+    - "evacuation"
+    - "emergency alert"
+    - "disaster declaration"
+    - "state of emergency"
+
+  # Minimum trust score for source to count toward trigger
+  min_trust_threshold: 0.8
+
+  # Number of keyword hits in time window to trigger emergency mode
+  trigger_count: 5
+
+  # Time window in seconds (1 hour)
+  time_window_seconds: 3600
+
+  # Auto-deactivate after N seconds of no new triggers (2 hours)
+  cooldown_seconds: 7200
+
+# Search settings
+search:
+  # Maximum results to return
+  max_results: 50
+
+  # Freshness decay half-life in hours (for emergency mode)
+  freshness_half_life_hours: 6
+
+# Truth filter settings
+truth_filter:
+  # Minimum sources to mark as "verified"
+  verified_min_sources: 2
+
+  # Minimum trust score to count toward verification
+  verification_trust_threshold: 0.7
+
+  # Trust score below which to flag as suspicious
+  flag_trust_threshold: 0.4
+
+# Pogo-stick feedback settings
+feedback:
+  # Number of bounces before applying penalty
+  bounce_threshold: 3
+
+  # Penalty multiplier per bounce above threshold
+  penalty_per_bounce: 0.1
+
+  # Maximum penalty (score multiplier floor)
+  max_penalty: 0.5
+
+# Crawler settings
+crawler:
+  # Fetch interval in seconds
+  fetch_interval_seconds: 300
+
+  # Request timeout in seconds
+  request_timeout: 30
+
+  # Maximum concurrent requests
+  max_concurrent: 10
+
+# Database settings
+database:
+  path: "disaster_search.db"
